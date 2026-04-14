@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  @apply text-ink antialiased;
+}
+
+/* 海报背景：浅灰 + 深蓝/金晕影，模拟办公环境层次 */
+.poster-bg {
+  min-height: 100vh;
+  background-color: #e4e9f0;
+  background-image:
+    radial-gradient(ellipse 900px 480px at 15% -8%, rgba(30, 58, 95, 0.12), transparent 55%),
+    radial-gradient(ellipse 700px 380px at 92% 8%, rgba(201, 162, 39, 0.1), transparent 50%),
+    linear-gradient(165deg, #f7f9fc 0%, #dce3ed 48%, #cfd8e6 100%);
+}
+
+/* 滑块：金色轨道 +深蓝拇指（WebKit） */
+input[type="range"].poster-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #1e3a5f 0%, rgba(30, 58, 95, 0.25) 100%);
+}
+
+input[type="range"].poster-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #dfc56a 0%, #c9a227 55%, #8f7019 100%);
+  border: 2px solid #faf8f5;
+  box-shadow: 0 2px 8px rgba(21, 42, 69, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].poster-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #dfc56a 0%, #c9a227 55%, #8f7019 100%);
+  border: 2px solid #faf8f5;
+  box-shadow: 0 2px 8px rgba(21, 42, 69, 0.35);
+  cursor: pointer;
+}
